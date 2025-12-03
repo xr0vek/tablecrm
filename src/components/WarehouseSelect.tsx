@@ -3,11 +3,14 @@ import { Form, Select } from "antd";
 import { queryClient } from "../api/queryClient";
 import type { FetchContragents, fetchError } from "../api/models";
 import { fetchWarehouses } from "../api/api";
+import { useAppSelector } from "../api/hooks";
+import { selectToken } from "../entities/tokenSlice";
 
 export const WarehouseSelect = () => {
+    const token = useAppSelector(selectToken)
     const {isSuccess, data, error} = useQuery<FetchContragents, fetchError>({
         queryKey: ['warehouse'],
-        queryFn: fetchWarehouses
+        queryFn:() => fetchWarehouses(token.value)
         }, queryClient)  
 
     return <Form.Item name="warehouse" label="Склады" rules={[{required: true, message: 'Введите склад'}]}>

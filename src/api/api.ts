@@ -1,8 +1,7 @@
 import { api } from "./axiosConfig"
 import type { MutateData } from "./models"
-import { token } from "./token"
 
-export const fetchContragents = async () => {
+export const fetchContragents = async (token: string) => {
     try {
         const response = await api.get(`contragents/?token=${token}`)
         return response.data
@@ -11,7 +10,7 @@ export const fetchContragents = async () => {
     }
 }
 
-export const fetchWarehouses = async () => {
+export const fetchWarehouses = async (token: string) => {
     try {
         const response = await api.get(`warehouses/?token=${token}`)
         return response.data
@@ -20,7 +19,7 @@ export const fetchWarehouses = async () => {
     }
 }
 
-export const fetchPboxes = async () => {
+export const fetchPboxes = async (token: string) => {
     try {
         const response = await api.get(`payboxes/?token=${token}`)
         return response.data
@@ -29,7 +28,7 @@ export const fetchPboxes = async () => {
     }
 }
 
-export const fetchOrganizations = async () => {
+export const fetchOrganizations = async (token: string) => {
     try {
         const response = await api.get(`organizations/?token=${token}`)
         return response.data
@@ -38,7 +37,7 @@ export const fetchOrganizations = async () => {
     }
 }
 
-export const fetchPriceTypes = async () => {
+export const fetchPriceTypes = async (token: string) => {
     try {
         const response = await api.get(`price_types/?token=${token}`)
         return response.data
@@ -47,7 +46,7 @@ export const fetchPriceTypes = async () => {
     }
 }
 
-export const fetchNomenclature = async () => {
+export const fetchNomenclature = async (token: string) => {
     try {
         const response = await api.get(`nomenclature/?token=${token}`)
         return response.data
@@ -56,8 +55,7 @@ export const fetchNomenclature = async () => {
     }
 }
 
-export const mutateRequest = async (data: MutateData) => {
-    console.log(data)
+export const mutateRequest = async (data: MutateData, token: string) => {
     try {
         const response = await api.post(`docs_sales/?token=${token}`, data)
         return response.data

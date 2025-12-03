@@ -9,31 +9,40 @@ import { useMutation } from '@tanstack/react-query';
 import { mutateRequest } from '../api/api';
 import { queryClient } from '../api/queryClient';
 import type { MutateData, Nomenclature, Value } from '../api/models';
+import { useAppSelector } from '../api/hooks';
+import { selectToken } from '../entities/tokenSlice';
 
 export const OrderForm = () => {
+    const token = useAppSelector(selectToken)
+    
     const {mutate} = useMutation({
-        mutationFn: (requestData: MutateData) => mutateRequest(requestData)
+        mutationFn: (requestData: MutateData) => mutateRequest(requestData, token.value),
+        onSuccess: () => {
+            form.resetFields()
+        }
     }, queryClient)
 
     const [form] = Form.useForm()
     const onFinish = (value: Value) => {  
         const nomenclature : Nomenclature = JSON.parse(value.nomenclature)
+        console.log(nomenclature)
         const mutateData: MutateData = [{
-            priority: 0,
-            dated: Date.now(),
+            priority: 1,
+            dated: 1764797899,
             operation:"Заказ",
             tax_included:true,
             tax_active:true,
             goods: nomenclature,
             settings: {
+                date_next_created: null
             },
-            loyality_card_id: 55394,
+            loyality_card_id: 72662,
             warehouse: value.warehouse,
             contragent: value.contragent,
             paybox: value.pboxes,
             organization: value.organization,
-            status: false,
-            paid_rubles: 1,
+            status: true,
+            paid_rubles: 0,
             paid_lt: 0
         }]
         mutate(mutateData)

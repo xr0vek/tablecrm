@@ -164,7 +164,7 @@ export interface FetchNomenclature {
    }[]
 
 export type MutateData = Array<{
-            priority: 0,
+            priority: number,
             dated: number,
             operation:string,
             tax_included:boolean,

@@ -3,11 +3,15 @@ import { Form, Select } from "antd";
 import { queryClient } from "../api/queryClient";
 import type {  fetchError, fetchOrganozations } from "../api/models";
 import { fetchOrganizations } from "../api/api";
+import { useAppSelector } from "../api/hooks";
+import { selectToken } from "../entities/tokenSlice";
 
 export const OrganizationSelect = () => {
+    const token = useAppSelector(selectToken)
+    
     const {isSuccess, data, error} = useQuery<fetchOrganozations, fetchError>({
         queryKey: ['organization'],
-        queryFn: fetchOrganizations
+        queryFn:() => fetchOrganizations(token.value)
         }, queryClient)  
 
     return <Form.Item name="organization" label="Организации" rules={[{required: true, message: 'Введите организацию'}]}>

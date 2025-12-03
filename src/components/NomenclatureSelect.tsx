@@ -10,7 +10,7 @@ export const NomenclatureSelect = () => {
         queryFn: fetchNomenclature
         }, queryClient)  
 
-    return <Form.Item name="nomenclature" label="Товары">
+    return <Form.Item name="nomenclature" label="Товары" rules={[{required: true, message: 'Введите товар'}]}>
         <Select>
            {isSuccess ? data.result.map((item) => (
                 <Select.Option key={item.id} value={JSON.stringify([{

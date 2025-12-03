@@ -10,7 +10,7 @@ export const WarehouseSelect = () => {
         queryFn: fetchWarehouses
         }, queryClient)  
 
-    return <Form.Item name="warehouse" label="Склады">
+    return <Form.Item name="warehouse" label="Склады" rules={[{required: true, message: 'Введите склад'}]}>
         <Select>
            {isSuccess ? data.result.map((item) => (
                 <Select.Option key={item.id} value={item.id}>

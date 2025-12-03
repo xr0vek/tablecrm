@@ -59,7 +59,7 @@ export const fetchNomenclature = async () => {
 export const mutateRequest = async (data: MutateData) => {
     console.log(data)
     try {
-        const response = await api.post(`docs_sales/?token=${token}`, data, {withCredentials: false})
+        const response = await api.post(`docs_sales/?token=${token}`, data)
         return response.data
     } catch(err) {
         console.log(err)

@@ -10,7 +10,7 @@ export const PriceTypeSelect = () => {
         queryFn: fetchPriceTypes
         }, queryClient)  
 
-    return <Form.Item name="pryseType" label="Типы цен">
+    return <Form.Item name="pryseType" label="Типы цен" rules={[{required: true, message: 'Введите тип цены'}]}>
         <Select>
            {isSuccess ? data.result.map((item) => (
                 <Select.Option key={item.id} value={item.id}>

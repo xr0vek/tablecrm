@@ -10,8 +10,6 @@ import { mutateRequest } from '../api/api';
 import { queryClient } from '../api/queryClient';
 import type { MutateData, Nomenclature, Value } from '../api/models';
 
-
-
 export const OrderForm = () => {
     const {mutate} = useMutation({
         mutationFn: (requestData: MutateData) => mutateRequest(requestData)

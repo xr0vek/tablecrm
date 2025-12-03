@@ -10,7 +10,7 @@ export const ContragentsSelect = () => {
         queryFn: fetchContragents
         }, queryClient)  
 
-    return <Form.Item name="contragent" label="Клиент">
+    return <Form.Item name="contragent" label="Клиент" rules={[{required: true, message: 'Введите клиента'}]}>
         <Select showSearch optionFilterProp="children" filterOption={(input, option) => {
                     if (!option?.children) return false;
                     return option.children

@@ -1,0 +1,24 @@
+import { useQuery } from "@tanstack/react-query";
+import { Form, Select } from "antd";
+import { queryClient } from "../api/queryClient";
+import type {  fetchError, fetchOrganozations } from "../api/models";
+import { fetchOrganizations } from "../api/api";
+
+export const OrganizationSelect = () => {
+    const {isSuccess, data, error} = useQuery<fetchOrganozations, fetchError>({
+        queryKey: ['organization'],
+        queryFn: fetchOrganizations
+        }, queryClient)  
+
+    return <Form.Item name="organization" label="Организации">
+        <Select>
+           {isSuccess ? data.result.map((item) => (
+                <Select.Option key={item.id} value={item.id}>
+                    {item.full_name}
+                </Select.Option>
+           )) : <Select.Option value="" disables>
+            {error?.message}
+           </Select.Option> }                 
+        </Select>
+    </Form.Item>
+}

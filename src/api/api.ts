@@ -1,4 +1,5 @@
 import { api } from "./axiosConfig"
+import type { MutateData } from "./models"
 import { token } from "./token"
 
 export const fetchContragents = async () => {
@@ -55,7 +56,7 @@ export const fetchNomenclature = async () => {
     }
 }
 
-export const mutateRequest = async (data) => {
+export const mutateRequest = async (data: MutateData) => {
     console.log(data)
     try {
         const response = await api.post(`docs_sales/?token=${token}`, data, {withCredentials: false})

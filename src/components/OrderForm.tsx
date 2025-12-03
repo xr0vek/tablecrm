@@ -8,18 +8,19 @@ import { NomenclatureSelect } from './NomenclatureSelect';
 import { useMutation } from '@tanstack/react-query';
 import { mutateRequest } from '../api/api';
 import { queryClient } from '../api/queryClient';
+import type { MutateData, Nomenclature, Value } from '../api/models';
 
 
 
 export const OrderForm = () => {
     const {mutate} = useMutation({
-        mutationFn: mutateRequest
+        mutationFn: (requestData: MutateData) => mutateRequest(requestData)
     }, queryClient)
 
     const [form] = Form.useForm()
-    const onFinish = (value) => {
-        const nomenclature = JSON.parse(value.nomenclature)
-        const mutateData = ([{
+    const onFinish = (value: Value) => {  
+        const nomenclature : Nomenclature = JSON.parse(value.nomenclature)
+        const mutateData: MutateData = [{
             priority: 0,
             dated: Date.now(),
             operation:"Заказ",
@@ -36,7 +37,7 @@ export const OrderForm = () => {
             status: false,
             paid_rubles: 1,
             paid_lt: 0
-        }])
+        }]
         mutate(mutateData)
     }
    

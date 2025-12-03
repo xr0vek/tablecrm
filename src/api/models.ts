@@ -130,3 +130,72 @@ export interface FetchNomenclature {
       created_at: number
     }[]
     }
+
+ export  interface Value {
+    warehouse: number,
+    nomenclature: string
+    pboxes: number,
+      priority: number,
+      dated: number,
+      operation :string,
+      tax_included :boolean,
+      tax_active: boolean,
+      goods:{
+            price:number,
+            quantity:number,
+            unit:number,
+            discount:number,
+            sum_discounted:number,
+            nomenclature:number
+         }[],
+      settings:{
+         repeatability_period:string,
+         repeatability_value: string,
+         repeatability_count:string,
+         date_next_created:number
+      },
+      loyality_card_id:number,
+      contragent:number,
+      paybox:number,
+      organization:number,
+      status:boolean,
+      paid_rubles:number,
+      paid_lt:number
+   }[]
+
+export type MutateData = Array<{
+            priority: 0,
+            dated: number,
+            operation:string,
+            tax_included:boolean,
+            tax_active:boolean,
+            goods:{
+            price:number,
+            quantity:number,
+            unit:number,
+            discount:number,
+            sum_discounted:number,
+            nomenclature:number
+         }[],
+            settings: {
+            },
+            loyality_card_id: number,
+            warehouse: number,
+            contragent: number,
+            paybox: number,
+            organization: number,
+            status: boolean,
+            paid_rubles: number,
+            paid_lt: number,
+}>
+
+export type Nomenclature = Array<{
+            price:number,
+            quantity:number,
+            unit:number,
+            discount:number,
+            sum_discounted:number,
+            nomenclature:number
+         }>
+
+
